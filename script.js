@@ -88,12 +88,14 @@ window.addEventListener("DOMContentLoaded", () => {
   }).addTo(map);
 
   map.whenReady(() => {
-    map.invalidateSize();
+  setTimeout(() => {
+    map.invalidateSize(); 
     if (times.length > 0) {
       updateMap(times[times.length - 1]);
       slider.value = times.length - 1;
     }
-  });
+  }, 300);
+});
 
   loadCSVDownloadList();
 });
